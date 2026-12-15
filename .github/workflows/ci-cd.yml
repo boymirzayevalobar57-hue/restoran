@@ -52,8 +52,14 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    env:
+      SERVER_HOST: ${{ secrets.SERVER_HOST }}
     steps:
+      - name: Server sozlanmagan bo'lsa o'tkazib yuborish
+        if: env.SERVER_HOST == ''
+        run: echo "SERVER_HOST sozlanmagan, deploy o'tkazib yuborildi"
       - name: Serverga SSH orqali joylashtirish
+        if: env.SERVER_HOST != ''
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_HOST }}
