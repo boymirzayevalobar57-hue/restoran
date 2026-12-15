@@ -1,0 +1,14 @@
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f6f8;color:#222}
+header{background:#7a2e1d;color:#fff;padding:12px 24px}header h1{margin:0 0 8px;font-size:22px}
+nav a{color:#ffe9d6;margin-right:18px;text-decoration:none;font-weight:600}
+main{max-width:900px;margin:20px auto;padding:0 16px}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#efe3dc}
+.card{background:#fff;padding:16px;border-radius:8px;border:1px solid #ddd}
+label{display:block;margin:8px 0}input,select{padding:6px;margin-left:6px}
+button,.btn{background:#7a2e1d;color:#fff;border:0;padding:7px 14px;border-radius:5px;cursor:pointer;text-decoration:none;margin:2px}
+button.danger{background:#b3261e}form.inline{display:inline}
+.flash{padding:10px;border-radius:5px;margin:8px 0}.flash.ok{background:#d9f2dd}.flash.error{background:#fbd9d6}
+.badge{padding:3px 10px;border-radius:12px;background:#ddd;font-size:13px}
+.badge.yangi{background:#cfe2ff}.badge.tayyorlanmoqda{background:#fff3cd}.badge.tayyor{background:#d1e7dd}
+.badge.yetkazildi{background:#b7e4c7}.badge.bekor{background:#f8d7da}.qty{width:60px}

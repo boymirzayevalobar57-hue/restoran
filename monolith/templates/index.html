@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Buyurtmalar ro'yxati</h2>
+<table><tr><th>№</th><th>Stol</th><th>Vaqt</th><th>Summa (so'm)</th><th>Holat</th><th></th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.table_no }}</td><td>{{ o.created_at }}</td>
+<td>{{ "{:,}".format(o.total).replace(",", " ") }}</td><td><span class="badge {{ o.status }}">{{ o.status }}</span></td>
+<td><a href="{{ url_for('order_detail', order_id=o.id) }}">Ko'rish</a></td></tr>
+{% else %}<tr><td colspan="6">Buyurtmalar yo'q</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" pad=0.2 bgcolor=white]; node [fontname="DejaVu Sans" shape=box style="rounded,filled" fillcolor="#eef3fb" color="#4a6fa5" fontsize=12]; edge [fontname="DejaVu Sans" fontsize=10 color="#555555"]; node [shape=box];
+y [label="yangi" fillcolor="#cfe2ff"]; p [label="tayyorlanmoqda" fillcolor="#fff3cd"]; t [label="tayyor" fillcolor="#d1e7dd"]; v [label="yetkazildi" fillcolor="#b7e4c7"]; k [label="bekor" fillcolor="#f8d7da"];
+y->p; p->t; t->v; y->k; p->k; }

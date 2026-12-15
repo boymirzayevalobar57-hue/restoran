@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; graph [fontname="DejaVu Sans" pad=0.2 bgcolor=white]; node [fontname="DejaVu Sans" shape=box style="rounded,filled" fillcolor="#eef3fb" color="#4a6fa5" fontsize=12]; edge [fontname="DejaVu Sans" fontsize=10 color="#555555"]; node [shape=box style=filled];
+subgraph cluster_vm { label="Virtual mashina (VM)"; style=rounded; color="#4a6fa5";
+ v1 [label="Ilova A + kutubxonalar\nGuest OS (to'liq)" fillcolor="#eef3fb"]; v2 [label="Ilova B + kutubxonalar\nGuest OS (to'liq)" fillcolor="#eef3fb"];
+ hv [label="Gipervizor" fillcolor="#d9e2f3"]; hos1 [label="Host OS + hardware" fillcolor="#c5d3ec"]; v1->hv; v2->hv; hv->hos1; }
+subgraph cluster_c { label="Konteyner (Docker)"; style=rounded; color="#3a8a4a";
+ c1 [label="Ilova A + kutubxonalar" fillcolor="#e3f4e6"]; c2 [label="Ilova B + kutubxonalar" fillcolor="#e3f4e6"];
+ de [label="Docker Engine" fillcolor="#cfeacf"]; hos2 [label="Host OS + hardware" fillcolor="#b9dcb9"]; c1->de; c2->de; de->hos2; } }

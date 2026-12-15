@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ "Taomni tahrirlash" if item else "Yangi taom" }}</h2>
+<form method="post" class="card">
+<label>Nomi <input name="name" value="{{ item.name if item else '' }}" required></label>
+<label>Narxi (so'm) <input name="price" type="number" min="1" value="{{ item.price if item else '' }}" required></label>
+<label>Kategoriya <select name="category_id">{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if item and item.category_id==c.id }}>{{ c.name }}</option>{% endfor %}</select></label>
+<button>Saqlash</button></form>
+{% endblock %}

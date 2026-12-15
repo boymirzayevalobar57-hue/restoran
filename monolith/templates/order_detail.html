@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2>Buyurtma #{{ order.id }} (stol {{ order.table_no }})</h2>
+<p>Joriy holat: <span class="badge {{ current }}">{{ current }}</span></p>
+<table><tr><th>Taom</th><th>Narxi</th><th>Soni</th><th>Summa</th></tr>
+{% for l in lines %}<tr><td>{{ l.name }}</td><td>{{ l.price }}</td><td>{{ l.qty }}</td><td>{{ l.sum }}</td></tr>{% endfor %}
+<tr><th colspan="3">Jami</th><th>{{ total }}</th></tr></table>
+{% if next_states %}<form method="post" action="{{ url_for('order_status', order_id=order.id) }}" class="inline">
+{% for s in next_states %}<button name="status" value="{{ s }}">{{ s }}</button>{% endfor %}</form>{% endif %}
+<h3>Holatlar tarixi</h3>
+<table><tr><th>Holat</th><th>Vaqt</th></tr>{% for h in history %}<tr><td>{{ h.status }}</td><td>{{ h.changed_at }}</td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('order_delete', order_id=order.id) }}"><button class="danger">Buyurtmani o'chirish</button></form>
+{% endblock %}

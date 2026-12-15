@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>Yangi buyurtma</h2>
+<form method="post" class="card"><label>Stol raqami <input name="table_no" type="number" min="1" required></label>
+<table><tr><th>Taom</th><th>Narxi</th><th>Soni</th></tr>
+{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.price }}</td><td><input type="number" min="0" value="0" name="qty_{{ i.id }}" class="qty"></td></tr>{% endfor %}</table>
+<button>Buyurtma berish</button></form>
+{% endblock %}

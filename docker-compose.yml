@@ -1,0 +1,20 @@
+services:
+  monolith:
+    build: ./monolith
+    ports: ["5000:5000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+      USE_STATUS_SERVICE: "1"
+      STATUS_SERVICE_URL: http://status-service:5001
+      STATUS_API_KEY: ${STATUS_API_KEY:-demo-key}
+    volumes: ["monolith-data:/data"]
+    depends_on: [status-service]
+  status-service:
+    build: ./status-service
+    ports: ["5001:5001"]
+    environment:
+      STATUS_API_KEY: ${STATUS_API_KEY:-demo-key}
+    volumes: ["status-data:/data"]
+volumes:
+  monolith-data:
+  status-data:

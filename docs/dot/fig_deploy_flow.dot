@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" pad=0.2 bgcolor=white]; node [fontname="DejaVu Sans" shape=box style="rounded,filled" fillcolor="#eef3fb" color="#4a6fa5" fontsize=12]; edge [fontname="DejaVu Sans" fontsize=10 color="#555555"];
+a [label="Lokal muhit\n(kompyuter, SQLite)"]; b [label="Kodni GitHub'ga\nyuklash"]; c [label="Bulut platformasi\n(AWS / Render)"];
+d [label="Environment variables\n(SECRET_KEY, DATABASE_PATH)" fillcolor="#fff4d6" color="#b58900"];
+e [label="Gunicorn bilan ishga tushirish\n(public URL)"]; f [label="Brauzerda tekshirish\n(/health, asosiy sahifa)" fillcolor="#e3f4e6" color="#3a8a4a"];
+a->b->c->e->f; d->c; }

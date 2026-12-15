@@ -1,0 +1,6 @@
+digraph G { rankdir=TB; graph [fontname="DejaVu Sans" pad=0.2 bgcolor=white]; node [fontname="DejaVu Sans" shape=box style="rounded,filled" fillcolor="#eef3fb" color="#4a6fa5" fontsize=12]; edge [fontname="DejaVu Sans" fontsize=10 color="#555555"]; compound=true;
+user [label="Foydalanuvchi (brauzer)" shape=ellipse fillcolor="#ffffff"];
+subgraph cluster_m { label="Yagona jarayon: Flask monolit ilova"; labeljust=l; style="rounded"; color="#7a2e1d"; fontname="DejaVu Sans";
+ menu [label="Menyu moduli\n(CRUD, qidirish)"]; ord [label="Buyurtmalar moduli\n(yaratish, hisob-kitob)"]; st [label="Buyurtma holatini\nkuzatish moduli" fillcolor="#fde2dd" color="#b3261e"]; ui [label="Jinja2 shablonlar\n(web interfeys)"]; }
+db [label="SQLite bazasi\ncategories, menu_items, orders,\norder_items, status_history" shape=cylinder fillcolor="#e3f4e6" color="#3a8a4a"];
+user->ui; ui->menu; ui->ord; ord->st; menu->db; ord->db; st->db; }

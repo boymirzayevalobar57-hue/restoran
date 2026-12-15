@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>Menyu</h2>
+<form method="get" class="inline"><input name="q" value="{{ q }}" placeholder="Taom nomi bo'yicha qidirish"><button>Qidirish</button>
+<a class="btn" href="{{ url_for('menu_add') }}">+ Taom qo'shish</a></form>
+<table><tr><th>№</th><th>Nomi</th><th>Kategoriya</th><th>Narxi</th><th></th></tr>
+{% for i in items %}<tr><td>{{ i.id }}</td><td>{{ i.name }}</td><td>{{ i.category }}</td><td>{{ i.price }}</td>
+<td><a href="{{ url_for('menu_edit', item_id=i.id) }}">Tahrirlash</a>
+<form method="post" action="{{ url_for('menu_delete', item_id=i.id) }}" class="inline"><button class="danger">O'chirish</button></form></td></tr>
+{% else %}<tr><td colspan="5">Hech narsa topilmadi</td></tr>{% endfor %}</table>
+{% endblock %}

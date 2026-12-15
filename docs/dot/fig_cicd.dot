@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" pad=0.2 bgcolor=white]; node [fontname="DejaVu Sans" shape=box style="rounded,filled" fillcolor="#eef3fb" color="#4a6fa5" fontsize=12]; edge [fontname="DejaVu Sans" fontsize=10 color="#555555"];
+dev [label="Dasturchi\ngit push" shape=ellipse fillcolor="#ffffff"]; gh [label="GitHub\nrepozitoriy"];
+t [label="1. Test\n(pytest)" fillcolor="#fff4d6" color="#b58900"]; b [label="2. Build\n(Docker obraz)" fillcolor="#fff4d6" color="#b58900"];
+r [label="GHCR\nreyestri"]; d [label="3. Deploy\n(SSH + docker compose)" fillcolor="#e3f4e6" color="#3a8a4a"]; s [label="Server\n(ishlab turgan ilova)" shape=ellipse fillcolor="#ffffff"];
+subgraph cluster_a { label="GitHub Actions workflow"; style=dashed; color="#888888"; fontname="DejaVu Sans"; t->b->d; }
+dev->gh->t; b->r [style=dashed]; r->d [style=dashed]; d->s; }

@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" pad=0.2 bgcolor=white]; node [fontname="DejaVu Sans" shape=box style="rounded,filled" fillcolor="#eef3fb" color="#4a6fa5" fontsize=12]; edge [fontname="DejaVu Sans" fontsize=10 color="#555555"];
+user [label="Foydalanuvchi" shape=ellipse fillcolor="#ffffff"];
+subgraph cluster_m { label="Monolit ilova (Flask, :5000)"; style=rounded; color="#7a2e1d"; fontname="DejaVu Sans"; menu [label="Menyu moduli"]; ord [label="Buyurtmalar moduli"]; cl [label="status_remote.py\n(REST mijoz)" fillcolor="#fde2dd" color="#b3261e"]; ord->cl; }
+subgraph cluster_s { label="Mikroservis: status-service (Flask, :5001)"; style=rounded; color="#3a8a4a"; fontname="DejaVu Sans"; api [label="REST API\n/api/status" fillcolor="#e3f4e6" color="#3a8a4a"]; sdb [label="status.db" shape=cylinder fillcolor="#e3f4e6" color="#3a8a4a"]; api->sdb; }
+mdb [label="restoran.db\n(menu, orders...)" shape=cylinder fillcolor="#e3f4e6" color="#3a8a4a"];
+lam [label="Muqobil: AWS Lambda\n+ API Gateway + DynamoDB" fillcolor="#fff4d6" color="#b58900" style="rounded,filled,dashed"];
+user->menu; user->ord; menu->mdb; ord->mdb; cl->api [label="HTTP + X-API-Key\nJSON"]; api->lam [style=dashed arrowhead=none label="almashtirish mumkin"]; }

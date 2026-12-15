@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restoran buyurtmalari</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><h1>🍽 Restoran buyurtmalarini boshqarish</h1>
+<nav><a href="{{ url_for('index') }}">Buyurtmalar</a><a href="{{ url_for('order_new') }}">Yangi buyurtma</a><a href="{{ url_for('menu') }}">Menyu</a></nav></header>
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>
